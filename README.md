@@ -1,42 +1,55 @@
 # vox-talkinghead-edit
 
-Skill [Claude Code](https://claude.com/claude-code) untuk mengedit video **talking head 16:9** (bahasa Indonesia) dari naskah + banyak klip
-menjadi MP4 1920×1080 bergaya **kolase kertas (Vox Collage)** — lewat [HyperFrames](https://www.npmjs.com/package/hyperframes).
+A [Claude Code](https://claude.com/claude-code) skill that turns a **script + one or more talking-head clips** into a finished
+**16:9 explainer video (1920×1080)** in a torn-paper **collage style (Vox Collage)**, built and rendered with
+[HyperFrames](https://www.npmjs.com/package/hyperframes).
 
-*A Claude Code skill that turns a script + talking-head clips into a finished 16:9 collage-style explainer (Indonesian-first).*
+You hand Claude the script and the footage; it cuts, grades, plans the motion graphics beat by beat, builds an editable
+HyperFrames project, audits the layout and renders the MP4.
 
-## Yang dikerjakan
-- Transkripsi lokal (mlx-whisper), buang diam / take ulang / salah ucap, gabung jadi satu master dengan jump cut di-dissolve.
-- Color grade (D-Log/log → Rec.709 dengan LUT, atau footage normal).
-- Overlay teks & stiker kolase yang **tidak menutupi pemateri** (diaudit otomatis dengan masker per frame), layout split untuk demo.
-- B-roll motion graphic kertas sobek, kartu bab, transisi robekan, label bab, logo opsional.
-- Musik lo-fi + SFX yang di-duck di bawah suara, tanpa subtitle.
-- Proyek HyperFrames yang setiap asetnya bisa digeser di Studio, lalu render MP4.
+## What it does
+- **Transcribes** every clip locally (mlx-whisper) and lines the takes up against your script.
+- **Cuts** silences, retakes, flubs and off-script lines, keeping the last complete take, and joins everything into one master
+  with every jump cut smoothed by a short dissolve.
+- **Color grades** log footage (e.g. DJI D-Log M → Rec.709 with a LUT) or leaves normal footage alone.
+- **Overlays** kinetic text, stickers, highlighter marks, keyword chips, checklists and cards that **never cover the speaker**:
+  a per-frame mask of the presenter is used to audit every overlay automatically, along with overlaps between assets.
+- **Split layout** for app simulations and step-by-step algorithm demos while the speaker keeps talking.
+- **B-roll** collage motion graphics, chapter cards, torn-paper transitions (drawn, or your own transition file),
+  chapter labels and an optional channel logo.
+- **Audio**: lo-fi background music and sound effects, ducked under the voice and loudness-checked (≈ −15 LUFS).
+- **Editable output**: every asset is its own clip in HyperFrames Studio, so you can drag its timing and position before rendering.
+- No burned-in subtitles.
 
-Alur lengkapnya ada di [`SKILL.md`](SKILL.md); gaya di [`references/style.md`](references/style.md).
+The full pipeline is in [`SKILL.md`](SKILL.md) and the visual style in [`references/style.md`](references/style.md).
 
-## Kebutuhan
-- macOS Apple Silicon (untuk mlx-whisper, terpasang otomatis)
-- Python 3.10+, ffmpeg ≥ 7, Node ≥ 22, `npx hyperframes`
+> **Language note:** the skill's instructions and references are written in **Indonesian** (Claude reads them fine and will talk
+> to you in your language). Transcription defaults to Indonesian; for other languages pass `--lang` to `prep.py` / `master.py`
+> (e.g. `--lang en`), or just tell Claude what language the footage is in.
+
+## Requirements
+- macOS on Apple Silicon (for mlx-whisper, installed automatically)
+- Python 3.10+, ffmpeg ≥ 7, Node.js ≥ 22, `npx hyperframes`
 - Claude Code
 
-## Pasang
+## Install
 ```bash
 git clone https://github.com/gbanuu16/vox-talkinghead-edit ~/.claude/skills/vox-talkinghead-edit
 cd ~/.claude/skills/vox-talkinghead-edit
-bash scripts/setup_sfx.sh      # lengkapi SFX dari pustaka bawaan HyperFrames
+bash scripts/setup_sfx.sh      # fetch the remaining sound effects from the HyperFrames package
 ```
-Untuk footage **DJI D-Log M**: unduh LUT D-Log M → Rec.709 resmi dari situs DJI dan simpan sebagai
-`assets/luts/dlogm-pocket3-rec709.cube` (atau beri `--lut <file.cube>` sendiri). LUT tidak disertakan karena lisensinya milik DJI.
 
-Musik lo-fi (`scripts/bgm.mjs`) mengambil dari katalog HeyGen lewat login HyperFrames (`npx hyperframes auth login`);
-tanpa itu, pakai file musik bebas royalti milikmu sendiri.
+**DJI D-Log M footage:** download DJI's official D-Log M → Rec.709 LUT and save it as
+`assets/luts/dlogm-pocket3-rec709.cube`, or pass your own with `--lut <file.cube>`. The LUT is not included because it is DJI's.
 
-## Pakai
-Di Claude Code, ketik `/vox-talkinghead-edit` lalu berikan naskah dan path klip video — atau cukup minta
-"edit video ini sesuai naskah" dan skill akan terpanggil otomatis.
+**Music:** `scripts/bgm.mjs` picks a lo-fi track from the HeyGen catalog through your HyperFrames login
+(`npx hyperframes auth login`). Without it, give Claude a royalty-free music file of your own.
 
-Nama channel, logo, dan warna kategori **kosong secara default**; isi hanya untuk proyekmu.
+## Usage
+In Claude Code, type `/vox-talkinghead-edit` and give it your script and the paths to your video clips, or just ask
+something like "edit these clips following this script" and the skill is picked up automatically.
 
-## Lisensi
-Kode & dokumen: [Apache-2.0](LICENSE). SFX yang disertakan CC0 — lihat [`assets/sfx/CREDITS.md`](assets/sfx/CREDITS.md).
+Channel name, logo and category colors are **empty by default**; supply them per project if you want a bumper or watermark.
+
+## License
+Code and docs: [Apache-2.0](LICENSE). Bundled sound effects are CC0; see [`assets/sfx/CREDITS.md`](assets/sfx/CREDITS.md).
