@@ -1,4 +1,4 @@
-# vox-talkinghead-edit
+# Vox-Style Explainer Video Editor for Claude Code
 
 A [Claude Code](https://claude.com/claude-code) skill that turns a **script + one or more talking-head clips** into a finished
 **16:9 explainer video (1920×1080)** in a torn-paper **collage style (Vox Collage)**, built and rendered with
@@ -34,7 +34,7 @@ The full pipeline is in [`SKILL.md`](SKILL.md) and the visual style in [`referen
 
 ## Install
 ```bash
-git clone https://github.com/gbanuu16/vox-talkinghead-edit ~/.claude/skills/vox-talkinghead-edit
+git clone https://github.com/gbanuu16/vox-style-explainer-video-claude ~/.claude/skills/vox-talkinghead-edit
 cd ~/.claude/skills/vox-talkinghead-edit
 bash scripts/setup_sfx.sh      # fetch the remaining sound effects from the HyperFrames package
 ```
