@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+# Tidak disebar ulang (lisensi): dibuat ulang oleh scripts/setup_sfx.sh / diunduh sendiri
+assets/luts/*.cube
+assets/sfx/*.mp3
+!assets/sfx/mouse-click*.mp3
+!assets/sfx/felt-pen*.mp3
+!assets/sfx/paper-spread*.mp3
